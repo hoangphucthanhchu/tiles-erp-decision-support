@@ -1,0 +1,19 @@
+{
+  "sku_id": "TILE-60x60-BAL",
+  "decision": {
+    "action": "normal",
+    "score": 0.35
+  },
+  "metrics": {
+    "days_of_inventory": 40.0,
+    "lead_time_days": 30,
+    "risk": "normal"
+  },
+  "reasons": [
+    "Balanced inventory and demand"
+  ],
+  "recommendation": {
+    "reorder": false,
+    "suggested_order_quantity": 0
+  }
+}

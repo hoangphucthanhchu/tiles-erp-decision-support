@@ -172,12 +172,15 @@ The ontology and deterministic decision logic live in **`src/decision/decision_e
 | `output_hold.json` | Expected-style output for that scenario (reference) |
 | `input_push_sale.json` | Input SKU with **overstock** profile |
 | `output_push_sale.json` | Matching **push_sale** output (reference) |
+| `input_normal.json` | Input SKU with **balanced** coverage (between lead time and 2× lead time) |
+| `output_normal.json` | Matching **normal** output (reference) |
 
 **Run locally** (from the repository root):
 
 ```bash
 python3 src/decision/decision_engine.py examples/input_hold.json
 python3 src/decision/decision_engine.py examples/input_push_sale.json
+python3 src/decision/decision_engine.py examples/input_normal.json
 ```
 
 Without a path argument, the script runs a built-in sample and prints the result.

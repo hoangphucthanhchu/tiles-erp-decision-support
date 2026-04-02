@@ -1,0 +1,24 @@
+{
+  "sku_id": "TILE-60x60-BAL",
+  "inventory": {
+    "current_stock": 600,
+    "reserved_stock": 30,
+    "available_stock": 570
+  },
+  "sales": {
+    "avg_daily_sales": 15,
+    "trend": "stable"
+  },
+  "pricing": {
+    "cost_price": 110000,
+    "selling_price": 150000,
+    "margin": 0.267
+  },
+  "supply": {
+    "lead_time_days": 30
+  },
+  "constraints": {
+    "safety_stock": 100,
+    "min_margin": 0.15
+  }
+}
