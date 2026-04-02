@@ -33,17 +33,7 @@ Design a system that:
 
 ## 3. System Architecture
 
-```
-ERP Data (Inventory, Pricing, Orders)
-        ↓
-Business Ontology (SKU, Inventory State, Sales Velocity, Constraints)
-        ↓
-Decision Engine (Scoring + Rules + Constraints)
-        ↓
-API Layer (FastAPI)
-        ↓
-LLM Layer (Explanation / Natural Language Interface)
-```
+![System architecture: ERP → Ontology → Decision Engine → API → LLM](docs/system-architecture.svg)
 
 ### 3.1 Data Platform (ERP Integration)
 

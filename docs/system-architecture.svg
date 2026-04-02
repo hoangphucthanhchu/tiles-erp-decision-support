@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 640" width="520" height="640" role="img" aria-labelledby="title desc">
+  <title id="title">System architecture</title>
+  <desc id="desc">Data flows from ERP through ontology, decision engine, API, to LLM layer.</desc>
+  <defs>
+    <linearGradient id="boxFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8fafc"/>
+      <stop offset="100%" style="stop-color:#f1f5f9"/>
+    </linearGradient>
+    <filter id="softShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowHead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="520" height="640" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="middle">
+    <!-- Box 1: ERP -->
+    <g filter="url(#softShadow)">
+      <rect x="40" y="24" width="440" height="88" rx="10" fill="url(#boxFill)" stroke="#cbd5e1" stroke-width="1.5"/>
+    </g>
+    <text x="260" y="58" font-size="15" font-weight="600" fill="#0f172a">ERP Data</text>
+    <text x="260" y="82" font-size="12" fill="#475569">Inventory, Pricing, Orders</text>
+
+    <!-- Arrow 1 -->
+    <line x1="260" y1="112" x2="260" y2="148" stroke="#64748b" stroke-width="2" marker-end="url(#arrowHead)"/>
+
+    <!-- Box 2: Ontology -->
+    <g filter="url(#softShadow)">
+      <rect x="40" y="152" width="440" height="100" rx="10" fill="url(#boxFill)" stroke="#cbd5e1" stroke-width="1.5"/>
+    </g>
+    <text x="260" y="188" font-size="15" font-weight="600" fill="#0f172a">Business Ontology</text>
+    <text x="260" y="212" font-size="12" fill="#475569">SKU, Inventory State, Sales Velocity, Constraints</text>
+
+    <!-- Arrow 2 -->
+    <line x1="260" y1="252" x2="260" y2="288" stroke="#64748b" stroke-width="2" marker-end="url(#arrowHead)"/>
+
+    <!-- Box 3: Decision Engine -->
+    <g filter="url(#softShadow)">
+      <rect x="40" y="292" width="440" height="100" rx="10" fill="url(#boxFill)" stroke="#cbd5e1" stroke-width="1.5"/>
+    </g>
+    <text x="260" y="328" font-size="15" font-weight="600" fill="#0f172a">Decision Engine</text>
+    <text x="260" y="352" font-size="12" fill="#475569">Scoring + Rules + Constraints</text>
+
+    <!-- Arrow 3 -->
+    <line x1="260" y1="392" x2="260" y2="428" stroke="#64748b" stroke-width="2" marker-end="url(#arrowHead)"/>
+
+    <!-- Box 4: API -->
+    <g filter="url(#softShadow)">
+      <rect x="40" y="432" width="440" height="88" rx="10" fill="url(#boxFill)" stroke="#cbd5e1" stroke-width="1.5"/>
+    </g>
+    <text x="260" y="466" font-size="15" font-weight="600" fill="#0f172a">API Layer</text>
+    <text x="260" y="490" font-size="12" fill="#475569">FastAPI</text>
+
+    <!-- Arrow 4 -->
+    <line x1="260" y1="520" x2="260" y2="556" stroke="#64748b" stroke-width="2" marker-end="url(#arrowHead)"/>
+
+    <!-- Box 5: LLM -->
+    <g filter="url(#softShadow)">
+      <rect x="40" y="560" width="440" height="72" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    </g>
+    <text x="260" y="594" font-size="15" font-weight="600" fill="#1e3a5f">LLM Layer</text>
+    <text x="260" y="616" font-size="12" fill="#3b5998">Explanation / Natural Language Interface</text>
+  </g>
+</svg>
