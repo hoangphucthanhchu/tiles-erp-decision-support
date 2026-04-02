@@ -2,6 +2,32 @@
 
 ---
 
+## Table of contents
+
+- [1. Problem](#1-problem)
+- [2. Goal](#2-goal)
+- [3. System architecture](#3-system-architecture)
+  - [3.1 Data platform (ERP integration)](#31-data-platform-erp-integration)
+  - [3.2 Business ontology](#32-business-ontology)
+  - [3.3 Derived metrics](#33-derived-metrics)
+  - [3.4 Decision layer](#34-decision-layer)
+  - [3.5 Decision output](#35-decision-output)
+  - [3.6 Role of LLM](#36-role-of-llm)
+  - [3.7 Reference implementation (this repository)](#37-reference-implementation-this-repository)
+- [4. Key challenges](#4-key-challenges)
+  - [Data inconsistency](#data-inconsistency)
+  - [Trade-off between simplicity and accuracy](#trade-off-between-simplicity-and-accuracy)
+  - [LLM reliability](#llm-reliability)
+- [5. Tech stack](#5-tech-stack)
+- [6. Results & impact](#6-results--impact)
+- [7. Key insight](#7-key-insight)
+- [8. Future work](#8-future-work)
+- [9. Notes](#9-notes)
+- [10. Author](#10-author)
+- [11. License](#11-license)
+
+---
+
 ## 1. Problem
 
 In a tile distribution business (~20k SKUs), daily sales operations rely heavily on:
