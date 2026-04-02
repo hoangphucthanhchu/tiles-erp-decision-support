@@ -1,0 +1,21 @@
+{
+    "sku_id": "TILE-60x60-A1",
+    "decision": {
+      "action": "hold",
+      "score": 0.68
+    },
+    "metrics": {
+      "days_of_inventory": 25,
+      "lead_time_days": 30,
+      "risk": "stockout_risk"
+    },
+    "reasons": [
+      "Days of inventory (25) is lower than lead time (30)",
+      "Risk of stockout if sales increase",
+      "Inventory above safety stock but not sufficient for lead time coverage"
+    ],
+    "recommendation": {
+      "reorder": true,
+      "suggested_order_quantity": 200
+    }
+  }
