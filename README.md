@@ -90,19 +90,31 @@ Instead of relying on LLM outputs, decisions are controlled via:
 
 ### 3.5 Decision Output
 
-The system produces structured outputs:
+The decision layer returns a single JSON-serializable object per SKU. Illustrative shape (see `decide_action` in the reference implementation):
 
-```
+```json
 {
-  "sku": "A",
-  "action": "push_sale",
-  "reason": [
-    "High inventory",
-    "Good sales velocity",
-    "Margin above threshold"
-  ]
+  "sku_id": "TILE-80x80-SLOW",
+  "decision": {
+    "action": "push_sale",
+    "score": 0.43
+  },
+  "metrics": {
+    "days_of_inventory": 80.0,
+    "lead_time_days": 30,
+    "risk": "overstock_risk"
+  },
+  "reasons": [
+    "High inventory relative to demand"
+  ],
+  "recommendation": {
+    "reorder": false,
+    "suggested_order_quantity": 0
+  }
 }
 ```
+
+Actions emitted by the ruleset include **`hold`** (constraints, low coverage vs lead time), **`push_sale`** (overstock risk: DOI above twice the lead time), and **`normal`** when inventory and demand are balanced.
 
 ---
 
@@ -115,6 +127,43 @@ LLM is used for:
 - Explaining decisions  
 
 LLM is **not used to make final decisions**, ensuring control and reliability.
+
+---
+
+### 3.7 Reference implementation (this repository)
+
+The ontology and deterministic decision logic live in **`src/decision/decision_engine.py`**:
+
+- **Dataclasses** — `Inventory`, `Sales`, `Pricing`, `Supply`, `Constraints`, `SKUData`
+- **ERP JSON → ontology** — `parse_sku_data(dict)` maps a payload to `SKUData`; `load_sku_data(path)` reads UTF-8 JSON from disk and uses the same mapping
+- **Decision** — `decide_action(sku_data)` returns the structured output described in §3.5
+
+**Example fixtures** under `examples/`:
+
+| File | Role |
+|------|------|
+| `input_hold.json` | Input SKU leading to **hold** / reorder (coverage below lead time) |
+| `output_hold.json` | Expected-style output for that scenario (reference) |
+| `input_push_sale.json` | Input SKU with **overstock** profile |
+| `output_push_sale.json` | Matching **push_sale** output (reference) |
+
+**Run locally** (from the repository root):
+
+```bash
+python3 src/decision/decision_engine.py examples/input_hold.json
+python3 src/decision/decision_engine.py examples/input_push_sale.json
+```
+
+Without a path argument, the script runs a built-in sample and prints the result.
+
+**Use as a library:**
+
+```python
+from src.decision.decision_engine import load_sku_data, decide_action
+
+sku = load_sku_data("examples/input_hold.json")
+result = decide_action(sku)
+```
 
 ---
 
@@ -153,6 +202,8 @@ LLM is **not used to make final decisions**, ensuring control and reliability.
 - LangGraph (agent orchestration)
 - Langfuse, Prometheus, Grafana (observability)
 - Docker
+
+*This repository ships a minimal **Python** reference for the ontology, JSON ingestion, and rule-based engine (§3.7). The other items reflect the broader platform around it.*
 
 ---
 

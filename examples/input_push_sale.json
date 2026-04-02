@@ -1,0 +1,24 @@
+{
+  "sku_id": "TILE-80x80-SLOW",
+  "inventory": {
+    "current_stock": 800,
+    "reserved_stock": 20,
+    "available_stock": 780
+  },
+  "sales": {
+    "avg_daily_sales": 10,
+    "trend": "down"
+  },
+  "pricing": {
+    "cost_price": 100000,
+    "selling_price": 140000,
+    "margin": 0.286
+  },
+  "supply": {
+    "lead_time_days": 30
+  },
+  "constraints": {
+    "safety_stock": 100,
+    "min_margin": 0.15
+  }
+}

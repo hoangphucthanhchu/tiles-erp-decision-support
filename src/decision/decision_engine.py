@@ -1,5 +1,7 @@
+import json
 from dataclasses import dataclass
-from typing import Dict, Any
+from pathlib import Path
+from typing import Any, Dict, Union
 
 
 # =========================
@@ -45,6 +47,32 @@ class SKUData:
     pricing: Pricing
     supply: Supply
     constraints: Constraints
+
+
+# =========================
+# JSON → Ontology
+# =========================
+
+def parse_sku_data(raw: Dict[str, Any]) -> SKUData:
+    """Map ERP-style JSON payload to SKUData (same shape as examples/*.json)."""
+    return SKUData(
+        sku_id=raw["sku_id"],
+        inventory=Inventory(**raw["inventory"]),
+        sales=Sales(**raw["sales"]),
+        pricing=Pricing(**raw["pricing"]),
+        supply=Supply(**raw["supply"]),
+        constraints=Constraints(**raw["constraints"]),
+    )
+
+
+def load_sku_data(path: Union[str, Path]) -> SKUData:
+    """Load JSON from disk and parse into SKUData."""
+    p = Path(path)
+    with p.open(encoding="utf-8") as f:
+        raw = json.load(f)
+    if not isinstance(raw, dict):
+        raise TypeError("JSON root must be an object")
+    return parse_sku_data(raw)
 
 
 # =========================
@@ -153,14 +181,29 @@ def decide_action(data: SKUData) -> Dict[str, Any]:
 # =========================
 
 if __name__ == "__main__":
-    sample = SKUData(
-        sku_id="TILE-60x60-A1",
-        inventory=Inventory(current_stock=500, reserved_stock=50, available_stock=450),
-        sales=Sales(avg_daily_sales=20, trend="stable"),
-        pricing=Pricing(cost_price=120000, selling_price=160000, margin=0.25),
-        supply=Supply(lead_time_days=30),
-        constraints=Constraints(safety_stock=100, min_margin=0.15)
+    import argparse
+    import pprint
+
+    parser = argparse.ArgumentParser(description="Run decision engine on SKU JSON.")
+    parser.add_argument(
+        "input_json",
+        nargs="?",
+        default=None,
+        help="Path to input JSON (e.g. examples/input_hold.json)",
     )
+    args = parser.parse_args()
+
+    if args.input_json:
+        sample = load_sku_data(args.input_json)
+    else:
+        sample = SKUData(
+            sku_id="TILE-60x60-A1",
+            inventory=Inventory(current_stock=500, reserved_stock=50, available_stock=450),
+            sales=Sales(avg_daily_sales=20, trend="stable"),
+            pricing=Pricing(cost_price=120000, selling_price=160000, margin=0.25),
+            supply=Supply(lead_time_days=30),
+            constraints=Constraints(safety_stock=100, min_margin=0.15),
+        )
 
     result = decide_action(sample)
-    print(result)
+    pprint.pprint(result)

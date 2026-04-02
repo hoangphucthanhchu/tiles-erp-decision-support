@@ -1,0 +1,19 @@
+{
+  "sku_id": "TILE-80x80-SLOW",
+  "decision": {
+    "action": "push_sale",
+    "score": 0.43
+  },
+  "metrics": {
+    "days_of_inventory": 80.0,
+    "lead_time_days": 30,
+    "risk": "overstock_risk"
+  },
+  "reasons": [
+    "High inventory relative to demand"
+  ],
+  "recommendation": {
+    "reorder": false,
+    "suggested_order_quantity": 0
+  }
+}
